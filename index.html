@@ -235,6 +235,16 @@ nav#mainnav.nav-scrolled .nav-links a{color:var(--ink-soft)}
 .pm-gallery{padding:12px 56px 56px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pm-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1px;cursor:zoom-in;transition:opacity 0.25s}
 .pm-gallery img:hover{opacity:0.88}
+#lb{position:fixed;inset:0;z-index:9500;background:rgba(14,13,11,0.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s}
+#lb.open{opacity:1;pointer-events:all}
+#lb img{max-width:92vw;max-height:88vh;object-fit:contain;box-shadow:0 10px 60px rgba(0,0,0,0.5);user-select:none;-webkit-user-drag:none}
+#lb button{position:absolute;background:none;border:0;color:#f5f0e8;cursor:pointer;font-family:var(--sans,inherit);line-height:1;opacity:0.8;transition:opacity 0.2s}
+#lb button:hover{opacity:1}
+#lb .lb-x{top:18px;right:24px;font-size:2.2rem}
+#lb .lb-p,#lb .lb-n{top:50%;transform:translateY(-50%);font-size:2.6rem;padding:20px}
+#lb .lb-p{left:10px}#lb .lb-n{right:10px}
+#lb .lb-c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#f5f0e8;opacity:0.7;font-size:0.7rem;letter-spacing:0.18em}
+@media(max-width:700px){#lb img{max-width:100vw;max-height:80vh}#lb .lb-p,#lb .lb-n{font-size:2rem;padding:12px}}
 .pm-loading{padding:40px 56px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted)}
 @media(max-width:768px){
   .pm-head,.pm-meta,.pm-desc,.pm-cover,.pm-gallery,.pm-loading{padding-left:20px;padding-right:20px}
@@ -1444,5 +1454,36 @@ function wirePjClicks() {
     <div id="pm-content"></div>
   </div>
 </div>
-<div id="legal-modal" role="dialog" aria-modal="true"><div class="lm-backdrop" onclick="closeLegalModal()"></div><div class="lm-panel"><button class="lm-close" onclick="closeLegalModal()" aria-label="Close">&#215;</button><div id="lm-content"></div></div></div><script>var _lp = {  privacy: {    t: "Privacy Policy",    b: "<h3>Information We Collect</h3><p>When you submit an enquiry through our website, we collect your name, email address, phone number, and project details. We do not collect any information automatically beyond standard server logs.</p><h3>How We Use Your Information</h3><p>Your information is used solely to respond to your enquiry and to keep you informed about our work with your consent. We do not sell, rent, or share your data with third parties outside The Palm Group.</p><h3>Data Storage</h3><p>Enquiry data is stored securely and retained only as long as necessary. You may request deletion at any time by emailing us.</p><h3>Cookies</h3><p>This website uses no tracking or advertising cookies. Only essential functionality cookies are used.</p><h3>Contact</h3><p>Privacy queries: <a href='mailto:info@bluedoorarchitects.com' style='color:#c9a96e'>info@bluedoorarchitects.com</a></p><p style='margin-top:20px;font-size:0.72rem;opacity:0.6'>Last updated: May 2025</p>"  },  terms: {    t: "Terms of Use",    b: "<h3>Use of This Website</h3><p>This website is operated by Blue Door Architects, a sub-brand of The Palm Group. By accessing it, you agree to these terms. Content is provided for informational purposes only.</p><h3>Intellectual Property</h3><p>All images, text, design work, and renderings are the intellectual property of Blue Door Architects or their respective clients. Reproduction without written permission is prohibited.</p><h3>Project Images</h3><p>Project photographs and visualisations are shared with client consent. If you wish to request removal of any image, please contact us directly.</p><h3>No Warranty</h3><p>We make every effort to keep information accurate but make no warranties regarding completeness or fitness for any particular purpose.</p><h3>Contact</h3><p>Questions: <a href='mailto:info@bluedoorarchitects.com' style='color:#c9a96e'>info@bluedoorarchitects.com</a></p><p style='margin-top:20px;font-size:0.72rem;opacity:0.6'>Last updated: May 2025</p>"  }};function openLegalModal(type){  var d=_lp[type]; if(!d)return;  var m=document.getElementById("legal-modal");  var c=document.getElementById("lm-content");  c.innerHTML="<div class='lm-eyebrow'>Blue Door Architects</div><h2 class='lm-title'>"+d.t+"</h2><div class='lm-body'>"+d.b+"</div>";  m.classList.add("open");  document.body.style.overflow="hidden";}function closeLegalModal(){  var m=document.getElementById("legal-modal");  if(m)m.classList.remove("open");  document.body.style.overflow="";}document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLegalModal();});</script></body>
+<div id="legal-modal" role="dialog" aria-modal="true"><div class="lm-backdrop" onclick="closeLegalModal()"></div><div class="lm-panel"><button class="lm-close" onclick="closeLegalModal()" aria-label="Close">&#215;</button><div id="lm-content"></div></div></div><script>var _lp = {  privacy: {    t: "Privacy Policy",    b: "<h3>Information We Collect</h3><p>When you submit an enquiry through our website, we collect your name, email address, phone number, and project details. We do not collect any information automatically beyond standard server logs.</p><h3>How We Use Your Information</h3><p>Your information is used solely to respond to your enquiry and to keep you informed about our work with your consent. We do not sell, rent, or share your data with third parties outside The Palm Group.</p><h3>Data Storage</h3><p>Enquiry data is stored securely and retained only as long as necessary. You may request deletion at any time by emailing us.</p><h3>Cookies</h3><p>This website uses no tracking or advertising cookies. Only essential functionality cookies are used.</p><h3>Contact</h3><p>Privacy queries: <a href='mailto:info@bluedoorarchitects.com' style='color:#c9a96e'>info@bluedoorarchitects.com</a></p><p style='margin-top:20px;font-size:0.72rem;opacity:0.6'>Last updated: May 2025</p>"  },  terms: {    t: "Terms of Use",    b: "<h3>Use of This Website</h3><p>This website is operated by Blue Door Architects, a sub-brand of The Palm Group. By accessing it, you agree to these terms. Content is provided for informational purposes only.</p><h3>Intellectual Property</h3><p>All images, text, design work, and renderings are the intellectual property of Blue Door Architects or their respective clients. Reproduction without written permission is prohibited.</p><h3>Project Images</h3><p>Project photographs and visualisations are shared with client consent. If you wish to request removal of any image, please contact us directly.</p><h3>No Warranty</h3><p>We make every effort to keep information accurate but make no warranties regarding completeness or fitness for any particular purpose.</p><h3>Contact</h3><p>Questions: <a href='mailto:info@bluedoorarchitects.com' style='color:#c9a96e'>info@bluedoorarchitects.com</a></p><p style='margin-top:20px;font-size:0.72rem;opacity:0.6'>Last updated: May 2025</p>"  }};function openLegalModal(type){  var d=_lp[type]; if(!d)return;  var m=document.getElementById("legal-modal");  var c=document.getElementById("lm-content");  c.innerHTML="<div class='lm-eyebrow'>Blue Door Architects</div><h2 class='lm-title'>"+d.t+"</h2><div class='lm-body'>"+d.b+"</div>";  m.classList.add("open");  document.body.style.overflow="hidden";}function closeLegalModal(){  var m=document.getElementById("legal-modal");  if(m)m.classList.remove("open");  document.body.style.overflow="";}document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLegalModal();});</script><script>
+// Project image lightbox (click any image in a project popup to enlarge)
+(function(){
+  var lb=document.createElement('div'); lb.id='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Image viewer');
+  lb.innerHTML='<button class="lb-x" aria-label="Close">&#215;</button><button class="lb-p" aria-label="Previous">&#8249;</button><img alt=""/><button class="lb-n" aria-label="Next">&#8250;</button><div class="lb-c"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'), cnt=lb.querySelector('.lb-c'), list=[], idx=0;
+  function show(i){ idx=(i+list.length)%list.length; im.src=list[idx].src; im.alt=list[idx].alt||''; cnt.textContent=(idx+1)+' / '+list.length; var m=list.length<2?'none':''; lb.querySelector('.lb-p').style.display=m; lb.querySelector('.lb-n').style.display=m; }
+  function open(src){ var nodes=document.querySelectorAll('#pm-gallery img'); list=[]; nodes.forEach(function(n){list.push({src:n.currentSrc||n.src,alt:n.alt});}); var k=-1; list.forEach(function(o,j){ if(o.src===src) k=j; }); if(k<0){ list=[{src:src,alt:''}]; k=0; } lb.classList.add('open'); show(k); }
+  function close(){ lb.classList.remove('open'); }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(lb.classList.contains('open')){
+      if(t.closest&&t.closest('.lb-p')){show(idx-1);return;}
+      if(t.closest&&t.closest('.lb-n')){show(idx+1);return;}
+      if(t!==im){close();}
+      return;
+    }
+    if(t.tagName==='IMG'&&t.closest&&t.closest('#proj-modal')&&t.closest('.pm-gallery, .pm-cover')){ open(t.currentSrc||t.src); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape'){ e.stopImmediatePropagation(); close(); }
+    else if(e.key==='ArrowLeft') show(idx-1);
+    else if(e.key==='ArrowRight') show(idx+1);
+  },true);
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>50){ show(idx+(dx<0?1:-1)); } },{passive:true});
+})();
+</script>
+</body>
 </html>
